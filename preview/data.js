@@ -1,0 +1,287 @@
+"use strict";
+const CATEGORIES = [
+  { id: "audio", name: "الصوت", word: "SOUND", image: "products/honor-x7-active.webp" },
+  { id: "chargers", name: "الشواحن والكيبلات", word: "POWER" },
+  { id: "powerbanks", name: "الباور بانك", word: "HOCO", image: "products/hoco-j121.webp" },
+  { id: "gaming", name: "التبريد والألعاب", word: "COOL", image: "products/cool-down-p70.webp" },
+  { id: "pens", name: "الأقلام", word: "STYLUS", image: "products/stylus.webp" },
+  { id: "watches", name: "الساعات", word: "WATCH" },
+  { id: "care", name: "العناية الشخصية", word: "CARE", image: "products/water-flosser.webp" },
+  { id: "car", name: "السيارة والمنزل", word: "DRIVE" },
+];
+
+const PRODUCTS = [
+  {
+    slug: "honor-earbuds-x7-lite", name: "إيربود هونر بعزل تام", model: "HONOR Earbuds X7 Lite", brand: "HONOR",
+    category: "audio", price: 27000, word: "HONOR", bestSeller: true,
+    summary: "عزل ضوضاء نشط يسكّت الشارع والمولدة، وبطارية تكفيك أسبوع استخدام عادي.",
+    specs: [
+      { icon: "noise", value: "ANC", label: "عزل ضوضاء نشط" },
+      { icon: "battery", value: "38 ساعة", label: "مع العلبة" },
+      { icon: "bluetooth", value: "5.4", label: "بلوتوث" },
+    ],
+    image: "products/honor-x7-active.webp", imageIsReference: true,
+  },
+  {
+    slug: "honor-earbuds-x7-active", name: "إيربود هونر ربل", model: "HONOR Earbuds X7 Active", brand: "HONOR",
+    category: "audio", price: 48000, word: "HONOR", bestSeller: true,
+    summary: "محرك 12.4 ملم بصوت ممتلئ، ويبقى متصلاً بالموبايل واللابتوب بنفس الوقت.",
+    specs: [
+      { icon: "driver", value: "12.4 ملم", label: "محرك ديناميكي" },
+      { icon: "link", value: "جهازين", label: "اتصال متزامن" },
+      { icon: "battery", value: "38 ساعة", label: "عمر البطارية" },
+    ],
+    image: "products/honor-x7-active.webp",
+  },
+  {
+    slug: "samsung-65w", name: "شاحن سامسونج الأصلي 65W", model: "Samsung 65W PD", brand: "SAMSUNG",
+    category: "chargers", price: 30000, word: "SAMSUNG", bestSeller: true,
+    summary: "ثلاث منافذ تشحن الموبايل والتابلت واللابتوب من راس واحد.",
+    specs: [
+      { icon: "bolt", value: "65W", label: "قدرة كلية" },
+      { icon: "ports", value: "3 منافذ", label: "شحن متعدد" },
+      { icon: "usb", value: "PD", label: "Power Delivery" },
+    ],
+  },
+  {
+    slug: "samsung-45w", name: "شاحن سامسونج الأصلي 45W", model: "Samsung 45W USB-C", brand: "SAMSUNG",
+    category: "chargers", price: 25000, word: "SAMSUNG",
+    summary: "شحن فائق السرعة لأجهزة Galaxy بتيار 5A عبر منفذ USB-C.",
+    specs: [
+      { icon: "bolt", value: "45W", label: "Super Fast 2.0" },
+      { icon: "usb", value: "USB-C", label: "منفذ واحد" },
+      { icon: "cable", value: "5A", label: "تيار الشحن" },
+    ],
+  },
+  {
+    slug: "anker-33w-iphone", name: "شاحن آيفون من أنكر 33W", model: "Anker 33W + Cable 3ft", brand: "ANKER",
+    category: "chargers", price: 30000, word: "ANKER", bestSeller: true,
+    summary: "يشحن الآيفون من صفر إلى 50% بحدود نص ساعة، ويجي وياه كيبل 3 قدم.",
+    specs: [
+      { icon: "bolt", value: "33W", label: "شحن سريع" },
+      { icon: "cable", value: "3 قدم", label: "كيبل مرفق" },
+      { icon: "shield", value: "أصلي", label: "أنكر" },
+    ],
+  },
+  {
+    slug: "infinix-68w-gan", name: "شاحن إنفنكس وكالة 68W GaN", model: "Infinix 68W GaN", brand: "INFINIX",
+    category: "chargers", price: 17000, word: "INFINIX",
+    summary: "تقنية GaN تخلي الشاحن صغير وبارد، ووياه كيبل مضفّر 100W هدية.",
+    specs: [
+      { icon: "bolt", value: "68W", label: "GaN" },
+      { icon: "gift", value: "100W", label: "كيبل مضفّر مجاناً" },
+      { icon: "shield", value: "وكالة", label: "منشأ أصلي" },
+    ],
+  },
+  {
+    slug: "xiaomi-chargers", name: "شواحن شاومي الأصلية", model: "Xiaomi 33W / 67W / 90W / 120W", brand: "XIAOMI",
+    category: "chargers", price: null, word: "XIAOMI",
+    summary: "لأجهزة Mi وRedmi وPOCO. اختر القدرة المناسبة لجهازك.",
+    specs: [
+      { icon: "bolt", value: "33 إلى 120W", label: "أربع قدرات" },
+      { icon: "shield", value: "أصلي", label: "شاومي" },
+      { icon: "usb", value: "HyperCharge", label: "حسب الجهاز" },
+    ],
+  },
+  {
+    slug: "anker-usb-a-to-c", name: "كيبل أنكر USB-A إلى Type-C", model: "Anker USB-A to USB-C", brand: "ANKER",
+    category: "chargers", price: null, word: "ANKER",
+    summary: "كيبل متين لشحن ونقل البيانات من أي شاحن أو لابتوب بمنفذ USB-A.",
+    specs: [
+      { icon: "cable", value: "من A إلى C", label: "اتجاه التوصيل" },
+      { icon: "shield", value: "أنكر", label: "أصلي" },
+      { icon: "bolt", value: "شحن سريع", label: "يدعم" },
+    ],
+  },
+  {
+    slug: "acefast-otg", name: "محوّل OTG من Acefast", model: "Acefast USB-A to Type-C OTG", brand: "ACEFAST",
+    category: "chargers", price: null, word: "ACEFAST",
+    summary: "اربط فلاشة أو ماوس أو كيبورد بموبايلك مباشرة.",
+    specs: [
+      { icon: "usb", value: "USB 3.0", label: "نقل سريع" },
+      { icon: "cable", value: "من A إلى C", label: "محوّل" },
+      { icon: "shield", value: "Acefast", label: "علامة أصلية" },
+    ],
+  },
+  {
+    slug: "hoco-j121", name: "باور بانك 10,000mAh شحن سريع", model: "HOCO J121 22.5W+PD20W", brand: "HOCO",
+    category: "powerbanks", price: 20000, word: "HOCO", bestSeller: true,
+    summary: "خفيف بالجيب، يشحن الآيفون مرتين، وشاشته تعرض النسبة بالضبط.",
+    specs: [
+      { icon: "battery", value: "10,000mAh", label: "السعة" },
+      { icon: "bolt", value: "22.5W", label: "QC 3.0" },
+      { icon: "screen", value: "LED", label: "شاشة رقمية" },
+      { icon: "ports", value: "3 مخارج", label: "شحن" },
+    ],
+    image: "products/hoco-j121.webp",
+  },
+  {
+    slug: "hoco-j101b", name: "باور بانك 30,000mAh", model: "HOCO J101B 22.5W", brand: "HOCO",
+    category: "powerbanks", price: 27000, word: "HOCO",
+    summary: "للسفر وانقطاع الكهرباء: يشحن الموبايل ست مرات تقريباً.",
+    specs: [
+      { icon: "battery", value: "30,000mAh", label: "السعة" },
+      { icon: "bolt", value: "22.5W", label: "شحن سريع" },
+      { icon: "ports", value: "2 + 3", label: "مدخلين وثلاث مخارج" },
+    ],
+    image: "products/hoco-j121.webp", imageIsReference: true,
+  },
+  {
+    slug: "hoco-q46", name: "باور لاسلكي مغناطيسي مع محفظة", model: "HOCO Q46 5000mAh 20W", brand: "HOCO",
+    category: "powerbanks", price: 28000, word: "HOCO",
+    summary: "يلزق بظهر الآيفون ويشحنه، وبيه محفظة لبطاقاتك.",
+    specs: [
+      { icon: "magnet", value: "مغناطيسي", label: "شحن لاسلكي" },
+      { icon: "battery", value: "5000mAh", label: "السعة" },
+      { icon: "bolt", value: "20W", label: "شحن سلكي" },
+    ],
+  },
+  {
+    slug: "cool-down-p70", name: "فريز موبايل ثلج", model: "COOL DOWN P70", brand: "COOL DOWN",
+    category: "gaming", price: 20000, word: "FREEZ", bestSeller: true,
+    summary: "يبرّد الموبايل بثواني أثناء ببجي والشحن، ويثبت بالمغناطيس.",
+    specs: [
+      { icon: "snow", value: "أشباه موصلات", label: "تقنية تبريد" },
+      { icon: "magnet", value: "مغناطيسي", label: "تثبيت قوي" },
+      { icon: "fan", value: "هادئ", label: "تبريد سريع" },
+    ],
+    image: "products/cool-down-p70.webp",
+  },
+  {
+    slug: "memo-cx07", name: "فريز ميمو ثلج", model: "MEMO CX07", brand: "MEMO",
+    category: "gaming", price: 20000, word: "MEMO",
+    summary: "مبرّد ميمو بتبريد سريع للجلسات الطويلة.",
+    specs: [
+      { icon: "snow", value: "تبريد سريع", label: "أشباه موصلات" },
+      { icon: "fan", value: "هادئ", label: "مروحة" },
+      { icon: "magnet", value: "مشبك", label: "تثبيت" },
+    ],
+    image: "products/cool-down-p70.webp", imageIsReference: true,
+  },
+  {
+    slug: "bluetooth-gamepad", name: "جوستك بلوتوث", model: "Bluetooth 5.0 Gamepad", brand: "GAMEPAD",
+    category: "gaming", price: 27000, word: "GAME",
+    summary: "يشتغل على البلي والموبايل واللابتوب بدون أسلاك.",
+    specs: [
+      { icon: "bluetooth", value: "5.0", label: "بلوتوث" },
+      { icon: "gamepad", value: "3 أجهزة", label: "بلي، موبايل، لابتوب" },
+      { icon: "battery", value: "قابل للشحن", label: "بطارية" },
+    ],
+  },
+  {
+    slug: "joker-stylus", name: "قلم جوكر", model: "JOKER Stylus", brand: "JOKER",
+    category: "pens", price: 12000, word: "JOKER",
+    summary: "للهاتف والآيباد وأي شاشة لمس. رسم وكتابة بدقة.",
+    specs: [
+      { icon: "pen", value: "كل الشاشات", label: "توافق" },
+      { icon: "battery", value: "قابل للشحن", label: "بطارية" },
+      { icon: "palm", value: "رأس دقيق", label: "كتابة ورسم" },
+    ],
+    image: "products/stylus.webp", imageIsReference: true,
+  },
+  {
+    slug: "remax-ap08", name: "قلم ريماكس", model: "REMAX Stylus AP08", brand: "REMAX",
+    category: "pens", price: 23000, word: "REMAX", bestSeller: true,
+    summary: "ترفع يدك على الشاشة وتكتب براحتك: يتجاهل راحة اليد ويلتقط أخف لمسة.",
+    specs: [
+      { icon: "palm", value: "رفض راحة اليد", label: "Palm rejection" },
+      { icon: "pen", value: "حساسية عالية", label: "للآيباد" },
+      { icon: "battery", value: "USB-C", label: "شحن" },
+    ],
+    image: "products/stylus.webp",
+  },
+  {
+    slug: "realme-watch-5", name: "ساعة ريلمي", model: "REALME WATCH 5", brand: "REALME",
+    category: "watches", price: 80000, word: "REALME",
+    summary: "شاشة 1.8 بوصة واضحة بالشمس، وبطارية عشرة أيام.",
+    specs: [
+      { icon: "watch", value: "1.8 بوصة", label: "الشاشة" },
+      { icon: "battery", value: "10 أيام", label: "البطارية" },
+      { icon: "drop", value: "5ATM", label: "مقاومة الماء" },
+    ],
+  },
+  {
+    slug: "water-flosser", name: "خيط مائي متعدد الرؤوس", model: "Portable Oral Irrigator", brand: "ORAL CARE",
+    category: "care", price: 13000, word: "WATER FLOSSER", bestSeller: true,
+    summary: "رذاذ ماء ينظف بين الأسنان واللثة أحسن من الخيط العادي. خزانه شفاف ويشحن USB.",
+    specs: [
+      { icon: "modes", value: "3 أوضاع", label: "قوة الرذاذ" },
+      { icon: "water", value: "خزان شفاف", label: "تشوف كمية الماء" },
+      { icon: "drop", value: "رؤوس متعددة", label: "للعائلة" },
+    ],
+    image: "products/water-flosser.webp",
+  },
+  {
+    slug: "hoco-hp38", name: "ماكنة شعر الأنف", model: "HOCO HP38", brand: "HOCO",
+    category: "care", price: null, word: "HOCO",
+    summary: "ماكنة صغيرة بالبطارية، آمنة وسهلة التنظيف.",
+    specs: [
+      { icon: "battery", value: "بالبطارية", label: "تشغيل" },
+      { icon: "shield", value: "شفرة آمنة", label: "بدون جروح" },
+      { icon: "water", value: "قابلة للغسل", label: "تنظيف" },
+    ],
+  },
+  {
+    slug: "mirror-phone-holder", name: "حامل هاتف على مرآة السيارة", model: "Mirror Phone Holder 360°", brand: "CAR",
+    category: "car", price: 5000, word: "DRIVE",
+    summary: "يثبت على المرآة الداخلية حتى تبقى الخريطة قدام عينك.",
+    specs: [
+      { icon: "rotate", value: "360°", label: "دوران كامل" },
+      { icon: "link", value: "مفاصل متعددة", label: "زاوية مثالية" },
+      { icon: "shield", value: "تثبيت قوي", label: "على الطرق" },
+    ],
+  },
+  {
+    slug: "aemax-rp-u195", name: "سيار كهربائي وشاحن 30W", model: "AEMAX RP-U195", brand: "AEMAX",
+    category: "car", price: 23000, word: "AEMAX",
+    summary: "سيار مع أربع منافذ USB-C، وسلك 1.5 متر، وحماية من ارتفاع التيار.",
+    specs: [
+      { icon: "bolt", value: "30W", label: "شحن سريع" },
+      { icon: "ports", value: "4 منافذ", label: "USB-C" },
+      { icon: "shield", value: "حماية", label: "من التيار" },
+      { icon: "cable", value: "1.5م", label: "طول السلك" },
+    ],
+  },
+];
+
+const WHATSAPP_INTL = "9647838133713", WHATSAPP_LOCAL = "07838133713", INSTAGRAM = "techfone.iq";
+const OFFER = { active: true, title: "خصومات تصل إلى 20% لكل المنتجات", highlight: "ولمدة يوم واحد", note: "الخصم يُحسب عند تأكيد الطلب على واتساب.", endsAt: "2026-12-07T00:00:00+03:00" };
+const GOVERNORATES = ["بغداد","البصرة","نينوى","أربيل","النجف","كربلاء","ذي قار","بابل","الأنبار","ديالى","كركوك","صلاح الدين","واسط","ميسان","المثنى","القادسية","دهوك","السليمانية"];
+const PATHS = {
+  battery: "M4 8h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm17 3v2M6 11v2m3-2v2",
+  bluetooth: "m7 7 10 10-5 4V3l5 4L7 17",
+  noise: "M3 12h2m2-4v8m4-11v14m4-11v8m4-5h2",
+  driver: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+  link: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1",
+  bolt: "M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z",
+  ports: "M4 6h16v12H4zM7.5 10h3v4h-3zm6 0h3v4h-3z",
+  cable: "M8 3v4m4-4v4M6 7h8v4a4 4 0 0 1-8 0V7Zm4 8v2a4 4 0 0 0 8 0V5",
+  screen: "M3 5h18v12H3zM8 21h8m-4-4v4",
+  magnet: "M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4H6Zm0 4h4m4 0h4",
+  snow: "M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5m0 15L12 17l-2.5 2.5",
+  fan: "M12 12c0-4 1-8 4-8s3 4-4 8Zm0 0c4 0 8 1 8 4s-4 3-8-4Zm0 0c0 4-1 8-4 8s-3-4 4-8Zm0 0c-4 0-8-1-8-4s4-3 8 4Z",
+  pen: "m15 4 5 5L9 20H4v-5L15 4Zm-3 3 5 5",
+  palm: "M8 13V6a1.5 1.5 0 0 1 3 0v5m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6c0 5-3 8-6.5 8S5 18 4 15l-1-3a1.5 1.5 0 0 1 2.7-1.2L8 13",
+  water: "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z",
+  modes: "M4 7h10m4 0h2M4 12h4m4 0h8M4 17h12m4 0h0M16 5v4M10 10v4m8 1v4",
+  rotate: "M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4",
+  shield: "M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6l-7-3Zm-3 9 2 2 4-4",
+  watch: "M8 7h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm1 0 1-4h4l1 4M9 17l1 4h4l1-4m-3-7v3l2 1",
+  drop: "M12 4c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9Zm-2 9.5a2 2 0 0 0 2 2",
+  gift: "M4 10h16v10H4zM3 7h18v3H3zm9 0v13m0-13c-1.5-3-5-3-5-1s5 1 5 1Zm0 0c1.5-3 5-3 5-1s-5 1-5 1Z",
+  gamepad: "M7 8h10a4 4 0 0 1 4 4l.5 4a2 2 0 0 1-3.6 1.4L16 15H8l-1.9 2.4A2 2 0 0 1 2.5 16L3 12a4 4 0 0 1 4-4Zm0 3.5v3M5.5 13h3M16 12h.01M18 14h.01",
+  usb: "M12 3v15m0 0a2 2 0 1 0 0 3 2 2 0 0 0 0-3ZM9 6l3-3 3 3M8 10v2l4 3m4-6v3l-4 3M7 9h2m6-1h2v2h-2z",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4",
+  bag: "M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2",
+  close: "M6 6l12 12M18 6 6 18",
+  plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
+  truck: "M3 6h11v10H3zm11 4h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+  cash: "M3 7h18v10H3zm9 2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM6 10v.01M18 14v.01",
+  check: "m5 12.5 4.5 4.5L19 7",
+  chat: "M4 5h16v11H9l-5 4V5Zm4 5h.01M12 10h.01M16 10h.01",
+  instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5v.01",
+  arrow: "M19 12H5m6-6-6 6 6 6",
+  zoom: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4M11 8v6M8 11h6",
+  card: "M3 6h18v12H3zM3 10h18M7 15h3",
+};
