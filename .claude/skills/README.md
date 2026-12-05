@@ -1,4 +1,6 @@
-# Skills: websites with motion graphics and animation
+# Skills
+
+## Websites with motion graphics and animation
 
 Installed from public GitHub repositories (each skill folder keeps its upstream license).
 
@@ -9,3 +11,15 @@ Installed from public GitHub repositories (each skill folder keeps its upstream 
 | awwwards, jury | juliobsz/skills | Award-caliber sites from one prompt (motion, WebGL, page transitions) and site scoring |
 | cast, paint, bunshin (+ _jutsu library) | AThevon/genjutsu | Motion and micro-interactions with GSAP, Motion (Framer Motion), Three.js/R3F, CSS, canvas |
 | webgpu-threejs-tsl | dgreenheck/webgpu-claude-skill | Three.js WebGPU and TSL shaders |
+
+## Security (secure coding, review and scanning)
+
+`CLAUDE.md` at the repository root tells Claude to apply these on every code change.
+
+| Skills | Source | Use |
+|---|---|---|
+| owasp-security | agamm/claude-code-owasp | OWASP Top 10:2025, ASVS 5.0, agentic AI security |
+| web-security | mrhlaingbwardev/web-security-skill | Security patterns matched to the web feature being built |
+| code-security, llm-security, semgrep | semgrep/skills (official Semgrep) | Secure coding rules by language, LLM app security, Semgrep scans |
+| sentry-security-review, find-bugs, gha-security-review | getsentry/skills | Security code review, bug hunting, GitHub Actions review |
+| sharp-edges, differential-review, supply-chain-risk-auditor, codeql, sarif-parsing, variant-analysis, fp-check | trailofbits/skills | Dangerous APIs, diff review, dependency risk, CodeQL, findings triage, variant hunting, false-positive checks |
