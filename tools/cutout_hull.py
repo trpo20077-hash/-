@@ -7,6 +7,7 @@ background; inside the hull the old background is shifted to the new tone.
 usage: python3 -I tools/cutout_hull.py SRC OUT x0 y0 x1 y1 MODE [size]
 MODE: bright | dark
 """
+import os
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -49,6 +50,12 @@ inside = (np.asarray(hm).astype(np.float32) / 255.0)[..., None]
 corner = np.median(np.concatenate([a[:20, :20].reshape(-1, 3), a[:20, -20:].reshape(-1, 3)]), axis=0)
 shifted = np.clip(a + (BG - corner), 0, 255)
 res = shifted * inside + BG * (1 - inside)
+alpha_out = os.environ.get("ALPHA_OUT")
+if alpha_out:
+    keep = Image.fromarray((inside[..., 0] * 255).astype(np.uint8))
+    rgba = Image.fromarray(shifted.astype(np.uint8)); rgba.putalpha(keep)
+    rgba.crop(keep.getbbox()).save(alpha_out, "WEBP", quality=85, method=6)
+    print("alpha", alpha_out)
 img = Image.fromarray(res.astype(np.uint8))
 
 w, h = img.size

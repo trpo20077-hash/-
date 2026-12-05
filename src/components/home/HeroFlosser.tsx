@@ -39,7 +39,7 @@ export function HeroFlosser({ price }: { price: number }) {
     if (!reduce) {
       mm.add("all", () => {
         gsap.set(dev, { transformPerspective: 900 });
-        gsap.set(q(".hero-copy .hw > span"), { yPercent: 105 });
+        gsap.set(q(".hero-copy .hw > span"), { yPercent: 140 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.8 },
@@ -58,13 +58,13 @@ export function HeroFlosser({ price }: { price: number }) {
           .to(q(".hero-intro"), { autoAlpha: 0, y: -20, duration: 0.6 }, "turn+=3.2")
           // spray
           .addLabel("spray", 4)
-          .to(dev, { y: "-3%", duration: 0.6, ease: "power2.out" }, "spray")
+          // step back so the jet has room above the nozzle
+          .to(dev, { yPercent: 12, scale: 0.86, duration: 0.6, ease: "power2.out" }, "spray")
           .to(state, { spray: 1, duration: 0.4 }, "spray+=0.2")
           .to(state, { spray: 0, duration: 0.5 }, "spray+=1.6")
-          .to(dev, { y: "0%", duration: 0.6, ease: "power2.inOut" }, "spray+=1.6")
           // reveal name and price, word by word from below
           .addLabel("reveal", 6)
-          .to(dev, { yPercent: window.innerWidth < 900 ? -14 : 0, scale: window.innerWidth < 900 ? 0.8 : 1, duration: 0.6, ease: "power2.inOut" }, "reveal-=0.2")
+          .to(dev, { yPercent: window.innerWidth < 900 ? -14 : 0, scale: window.innerWidth < 900 ? 0.8 : 1, duration: 0.8, ease: "power2.inOut" }, "spray+=1.6")
           .to(q(".hero-copy .hw > span"), { yPercent: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" }, "reveal")
           .fromTo(q(".hero-meta"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, "reveal+=0.3")
           .to(q(".hero-hint"), { autoAlpha: 0, duration: 0.3 }, 0.2)
