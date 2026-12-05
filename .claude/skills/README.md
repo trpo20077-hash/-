@@ -19,3 +19,6 @@ Only the security skills are kept. Each skill folder keeps its upstream license.
 | Skills | Source | Use |
 |---|---|---|
 | frontend-design | anthropics/skills (official), commit c82f95b | Distinctive visual direction, typography and copy that avoid templated defaults |
+| ui-ux-pro-max, design, design-system, ui-styling, brand, banner-design, slides | nextlevelbuilder/ui-ux-pro-max-skill, npm `ui-ux-pro-max-cli@2.15.0` (`uipro init --ai claude --offline`) | Searchable styles, palettes, font pairings, UX rules and stack guidance; design tokens; shadcn/Tailwind styling |
+
+Notes on ui-ux-pro-max: scripts run only when called. `design/scripts/{logo,icon,cip}` read `.env` files and call Gemini with `GEMINI_API_KEY`; `ui-styling/scripts/shadcn_add.py` runs shadcn commands in the project. Do not run these without asking.
