@@ -23,3 +23,11 @@ Installed from public GitHub repositories (each skill folder keeps its upstream 
 | code-security, llm-security, semgrep | semgrep/skills (official Semgrep) | Secure coding rules by language, LLM app security, Semgrep scans |
 | sentry-security-review, find-bugs, gha-security-review | getsentry/skills | Security code review, bug hunting, GitHub Actions review |
 | sharp-edges, differential-review, supply-chain-risk-auditor, codeql, sarif-parsing, variant-analysis, fp-check | trailofbits/skills | Dangerous APIs, diff review, dependency risk, CodeQL, findings triage, variant hunting, false-positive checks |
+
+## Motion graphics and product video
+
+| Skills | Source | Use |
+|---|---|---|
+| video-shotcraft | Vincentwei1021/video-shotcraft | Cinematic product promos: 124 shot recipe cards, beat sync, sound design (media galleries left out) |
+| remotion-* (14 skills) | remotion-dev/skills (official Remotion) | Building and rendering videos in code with Remotion |
+| motionmaxxing | Tejashmakwana/motionmaxxing | Motion direction rules measured from pro work, seek-safe GSAP runtime, render review gates |
